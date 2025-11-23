@@ -1,4 +1,5 @@
-<div class="w-1/2 m-auto my-10">
+<div class="flex justify-center my-10">
+  <div class="w-1/3 my-10">
 <div class="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8">
   <div class="mx-auto">
     <h2 class="mt-10 text-center text-2xl/9 font-bold tracking-tight text-gray-900">Create User</h2>
@@ -9,6 +10,7 @@
   <span class="font-medium text-green-500">{{session('done')}}
 </div>
 @endif
+
 
   <div class="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
     <form wire:submit="newuser"  action="#" method="POST" class="space-y-6">
@@ -42,18 +44,79 @@
         </div>
       </div>
 
+      <div class="col-span-full">
+          <label for="profil-picture" class="block text-sm/6 font-medium text-gray-900">Profile</label>
+          <div class="mt-2 flex justify-center rounded-lg border border-dashed border-gray-900/25 px-6 py-6">
+            <div class="text-center">
+              <svg viewBox="0 0 24 24" fill="currentColor" data-slot="icon" aria-hidden="true" class="mx-auto size-12 text-gray-300">
+                <path d="M1.5 6a2.25 2.25 0 0 1 2.25-2.25h16.5A2.25 2.25 0 0 1 22.5 6v12a2.25 2.25 0 0 1-2.25 2.25H3.75A2.25 2.25 0 0 1 1.5 18V6ZM3 16.06V18c0 .414.336.75.75.75h16.5A.75.75 0 0 0 21 18v-1.94l-2.69-2.689a1.5 1.5 0 0 0-2.12 0l-.88.879.97.97a.75.75 0 1 1-1.06 1.06l-5.16-5.159a1.5 1.5 0 0 0-2.12 0L3 16.061Zm10.125-7.81a1.125 1.125 0 1 1 2.25 0 1.125 1.125 0 0 1-2.25 0Z" clip-rule="evenodd" fill-rule="evenodd" />
+              </svg>
+              <div class="mt-4 flex text-sm/6 text-gray-600">
+                <label for="profile" class="relative cursor-pointer rounded-md bg-transparent font-semibold text-indigo-600 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-indigo-600 hover:text-indigo-500">
+                  <span>Upload a file</span>
+                  <input wire:model="profile" id="profile" type="file" name="profile" class="sr-only" accept="image/jpg, image/png, image/jpeg"/>
+                </label>
+                <p class="pl-1">or drag and drop</p>
+              </div >
+              <p class="text-xs/5 text-gray-600">PNG, JPG, up to 5MB</p>
+            </div>
+          </div>
+          @error('profile')
+          <p class="mt-2.5 text-sm text-red-500 text-fg-danger-strong"><span class="font-medium">
+            {{$message}}
+          </p> 
+          @enderror
+          </div>
+
+          {{-- preview --}}
+          @if ($profile)
+          <p>Preview Gambar</p>
+          <img src="{{$profile->temporaryUrl()}}">
+          @endif
+
+          {{-- Menampilkan loading setelah upload foto --}}
+          
+          <div wire:loading wire:target="profile" class="flex items-center justify-center bg-neutral-secondary-soft h-50 w-50 text-fg-brand-strong text-xs font-medium rounded-base">
+              <div class="px-2 py-px ring-1 ring-inset ring-brand-subtle text-fg-brand-strong text-xs font-medium rounded-sm bg-brand-softer animate-pulse">loading...</div>
+          </div>
+
       <div>
-        <button wire:click.prevent="newuser" class="flex w-full justify-center rounded-md bg-indigo-600 px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
-             Create New user</button>
+        <button wire:click.prevent="newuser" class="mt-4 flex w-full justify-center rounded-md bg-indigo-600 px-3 py-2  text-sm/6 font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+         <svg wire:loading wire:target="newuser" aria-hidden="true" class="w-6 h-6 self-center me-2 text-neutral-quaternary animate-spin fill-brand" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor"/><path d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z" fill="currentFill"/></svg>
+          <span class="sr-only">Loading...</span>  
+          Create New user</button>
       </div>
+
     </form>
   </div>
 </div>
+</div>
 
-   <hr class="my-4">
-   <ul class="list-disc">
-    @foreach ($data as $user)
-    <li>{{$user->name}}</li>
-    @endforeach
-   </ul>
+<div class="w-1/3 my-10">
+   <div class="mx-auto">
+    <h2 class="mt-10 text-center text-2xl/9 font-bold tracking-tight text-gray-900">Joined New User!</h2>
+  </div>
+<ul role="list" class="divide-y divide-gray-100">
+  {{-- pengulangan dan pengamiblan data melalui foreach --}}
+  @foreach($data as $user)
+  <li class="flex justify-between gap-x-6 py-5">
+    <div class="flex min-w-0 gap-x-4">
+      <img class="size-12 flex-none bg-gray-50 rounded-full"
+      src="{{$user->profile ? asset('storage/' . $user->profile) : asset ('img/default.png')}}" >
+      <div class="min-w-0 flex-auto">
+        <p class="text-sm/6 font-semibold text-gray-900">{{$user->name}}</p>
+        <p class="mt-1 truncate text-xs/5 text-gray-500">{{$user->email}}</p>
+      </div>
+    </div>
+    <div class="hidden shrink-0 sm:flex sm:flex-col sm:items-end self-center">
+      <p class="mt-1 text-xs/5 text-gray-500">Joined User {{$user->created_at->diffForHumans()}}</p>
+    </div>
+  </li>
+  @endforeach
+</ul>
+
+{{$data->links() }}
+
+</div>
+
 </div>
